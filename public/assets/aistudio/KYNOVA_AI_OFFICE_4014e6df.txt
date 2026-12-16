@@ -1,0 +1,1875 @@
+# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+# KYNOVA AI OFFICE
+## AI Agent Management & Orchestrator Platform
+
+**Dokumen:** PRD v1.0  
+**Nama Produk:** KYNOVA AI OFFICE  
+**Nama Sistem:** KYNOVA Local Intelligence Core  
+**Kategori:** Multi-Agent AI Management System  
+**Platform:** Web Application  
+**Mode Operasional:** Local / Self-Hosted  
+**Target Pengguna:** Administrator dan Operator  
+**Target Utama:** AI-Powered Digital Production Office  
+**Target Produksi Awal:** Shutterstock Stock Content Production  
+**Status Dokumen:** Consolidated Product Requirements
+
+---
+
+# 1. EXECUTIVE SUMMARY
+
+## 1.1 Latar Belakang
+
+KYNOVA AI OFFICE merupakan aplikasi manajemen dan orkestrasi AI Agent yang dirancang untuk mengelola berbagai pekerjaan digital melalui sekumpulan AI Agent dengan peran dan tanggung jawab berbeda.
+
+Aplikasi ini berfungsi sebagai pusat kendali seluruh aktivitas AI Agent.
+
+Pengguna tidak perlu memberikan instruksi secara terpisah kepada setiap AI Agent. Pengguna cukup memberikan perintah kepada Manager Agent, kemudian Manager Agent akan:
+
+1. Memahami instruksi pengguna.
+2. Menganalisis kebutuhan pekerjaan.
+3. Menentukan jenis pekerjaan.
+4. Membuat rencana kerja.
+5. Membagi pekerjaan menjadi beberapa tahapan.
+6. Menentukan AI Agent yang bertanggung jawab.
+7. Mengatur urutan pengerjaan dan dependensi.
+8. Menjalankan setiap tahapan.
+9. Mengumpulkan hasil pekerjaan.
+10. Memeriksa hasil dan menyelesaikan workflow.
+
+Seluruh aktivitas tersebut dikelola melalui satu dashboard terpusat.
+
+## 1.2 Tujuan Produk
+
+Membangun kantor virtual berbasis AI yang mampu:
+
+- Mengelola banyak AI Agent.
+- Menjalankan pekerjaan secara otomatis.
+- Mengatur pembagian tugas antar-Agent.
+- Menjalankan workflow bertahap.
+- Menyimpan seluruh riwayat pekerjaan.
+- Memantau proses eksekusi.
+- Mengelola kegagalan dan pengulangan pekerjaan.
+- Menghasilkan output yang dapat digunakan dalam pekerjaan nyata.
+- Mengurangi pekerjaan manual dalam proses produksi digital.
+
+## 1.3 Visi Produk
+
+Menjadikan KYNOVA AI OFFICE sebagai pusat operasional digital yang memungkinkan satu operator mengelola sejumlah AI Agent dengan pembagian pekerjaan seperti sebuah perusahaan profesional.
+
+---
+
+# 2. RUANG LINGKUP SISTEM
+
+## 2.1 Ruang Lingkup Utama
+
+Sistem terdiri dari beberapa modul utama:
+
+1. Dashboard.
+2. AI Agent Management.
+3. AI Task Management.
+4. AI Workflow Management.
+5. AI Orchestrator.
+6. AI Execution Engine.
+7. AI Prompt Management.
+8. AI Provider Integration.
+9. Workflow Output Management.
+10. Activity Monitoring.
+11. Execution Monitoring.
+12. Authentication & User Management.
+13. System Settings.
+14. Database Management.
+
+## 2.2 Target Penggunaan
+
+Penggunaan awal difokuskan pada produksi konten digital untuk Shutterstock.
+
+Jenis pekerjaan meliputi:
+
+- Riset tren pasar.
+- Riset peluang konten.
+- Pengembangan ide kreatif.
+- Pembuatan konsep desain.
+- Produksi aset vector.
+- Produksi motion graphics.
+- Pembuatan metadata stock.
+- Pemeriksaan kualitas aset.
+
+Arsitektur dirancang agar nantinya dapat dikembangkan untuk pekerjaan digital lainnya tanpa harus membangun ulang sistem orkestrasi.
+
+## 2.3 Batasan Versi Awal
+
+Versi awal berfokus pada pengelolaan Agent, Task, Workflow, dan Execution.
+
+Sistem tidak boleh menganggap bahwa seluruh pekerjaan produksi visual sudah otomatis selesai hanya karena Agent berhasil menghasilkan teks. Produksi file vector dan rendering motion harus terhubung dengan aplikasi atau execution tool yang sesuai.
+
+---
+
+# 3. STRUKTUR ORGANISASI AI AGENT
+
+KYNOVA AI OFFICE menggunakan tujuh AI Agent utama.
+
+## 3.1 Manager Agent
+
+**ID:** manager  
+**Role:** Orchestrator
+
+Tanggung jawab:
+
+- Menerima instruksi pengguna.
+- Memahami tujuan pekerjaan.
+- Mengidentifikasi kebutuhan pekerjaan.
+- Membuat workflow.
+- Menentukan Agent yang terlibat.
+- Mengatur pembagian tugas.
+- Menentukan dependensi.
+- Memantau kemajuan.
+- Mengumpulkan hasil pekerjaan.
+- Melakukan koordinasi antar-Agent.
+- Melaporkan hasil kepada pengguna.
+
+Manager Agent merupakan pusat kendali seluruh sistem.
+
+## 3.2 Researcher Agent
+
+**ID:** researcher  
+**Role:** Market Research
+
+Tanggung jawab:
+
+- Melakukan riset pasar.
+- Menganalisis tren desain.
+- Mengidentifikasi peluang konten.
+- Menganalisis kebutuhan pasar Shutterstock.
+- Mengumpulkan referensi.
+- Menghasilkan laporan riset.
+- Memberikan rekomendasi kepada Creative Director.
+
+## 3.3 Creative Director
+
+**ID:** creative-director  
+**Role:** Creative Strategy
+
+Tanggung jawab:
+
+- Mengembangkan konsep kreatif.
+- Membuat creative brief.
+- Menentukan arah visual.
+- Menentukan tema desain.
+- Menyusun panduan produksi.
+- Menentukan karakter visual.
+- Mengarahkan Vector dan Motion Production Assistant.
+
+## 3.4 Vector Production Assistant
+
+**ID:** vector-assistant  
+**Role:** Vector Production
+
+Tanggung jawab:
+
+- Membantu produksi aset vector.
+- Menyiapkan spesifikasi desain.
+- Membuat instruksi produksi vector.
+- Mengelola proses produksi vector.
+- Memastikan kesesuaian dengan brief.
+- Menyiapkan file untuk pemeriksaan kualitas.
+
+Aplikasi produksi vector yang direncanakan untuk digunakan adalah CorelDRAW.
+
+## 3.5 Motion Production Assistant
+
+**ID:** motion-assistant  
+**Role:** Motion Production
+
+Tanggung jawab:
+
+- Membantu produksi motion graphics.
+- Menyiapkan storyboard.
+- Menyiapkan struktur animasi.
+- Menyusun instruksi produksi.
+- Mengatur kebutuhan rendering.
+- Memastikan output sesuai brief.
+
+Teknologi produksi motion yang digunakan dalam rancangan adalah Remotion.
+
+## 3.6 Metadata Specialist
+
+**ID:** metadata-specialist  
+**Role:** Stock Metadata
+
+Tanggung jawab:
+
+- Membuat judul konten.
+- Menulis deskripsi.
+- Menentukan kategori.
+- Membuat keyword.
+- Memeriksa relevansi metadata.
+- Menyiapkan metadata untuk kebutuhan Shutterstock.
+
+## 3.7 Quality Control Analyst
+
+**ID:** quality-control  
+**Role:** Quality Assurance
+
+Tanggung jawab:
+
+- Memeriksa hasil pekerjaan.
+- Memeriksa kesesuaian dengan brief.
+- Memeriksa kualitas teknis.
+- Memeriksa kualitas visual.
+- Memeriksa metadata.
+- Mengidentifikasi kesalahan.
+- Memberikan rekomendasi perbaikan.
+- Menentukan status kelayakan hasil.
+
+---
+
+# 4. HIRARKI SISTEM
+
+Struktur organisasi sistem:
+
+```text
+KYNOVA AI OFFICE
+│
+├── ADMIN / OPERATOR
+│
+├── MANAGER AGENT
+│   │
+│   ├── RESEARCHER AGENT
+│   │
+│   ├── CREATIVE DIRECTOR
+│   │
+│   ├── VECTOR PRODUCTION ASSISTANT
+│   │
+│   ├── MOTION PRODUCTION ASSISTANT
+│   │
+│   ├── METADATA SPECIALIST
+│   │
+│   └── QUALITY CONTROL ANALYST
+│
+├── WORKFLOW ENGINE
+│
+├── TASK MANAGEMENT
+│
+├── EXECUTION ENGINE
+│
+├── AI PROVIDER
+│
+└── DATABASE
+```
+
+Manager Agent mengelola koordinasi, sedangkan Workflow Engine dan Execution Engine bertanggung jawab atas pengelolaan proses teknis.
+
+---
+
+# 5. TEKNOLOGI YANG DIGUNAKAN
+
+## 5.1 Frontend
+
+| Komponen | Teknologi |
+|---|---|
+| Framework | Next.js 16.4.6 |
+| Language | TypeScript |
+| UI | React |
+| Styling | Tailwind CSS |
+| Icon | Lucide React |
+| Rendering | Next.js App Router |
+| Interface | Responsive Web Application |
+
+Frontend bertugas menampilkan dashboard, mengelola interaksi pengguna, menampilkan status Agent, Task, Workflow, dan hasil eksekusi.
+
+## 5.2 Backend
+
+| Komponen | Teknologi |
+|---|---|
+| Application Server | Next.js |
+| API | Next.js API Routes |
+| Language | TypeScript |
+| Database Driver | better-sqlite3 |
+| Runtime | Node.js |
+| AI Orchestration | Custom TypeScript Engine |
+| Transaction | SQLite Transactions |
+
+## 5.3 Database
+
+| Komponen | Teknologi |
+|---|---|
+| Database Engine | SQLite |
+| Database Driver | better-sqlite3 |
+| Database File | kynova.db |
+| Journal Mode | WAL |
+| Foreign Keys | Enabled |
+| Migration | Versioned Database Migration |
+| Transaction | Immediate Transaction |
+| Busy Timeout | 30.000 ms |
+
+Lokasi database yang sudah tercatat:
+
+```text
+E:\KYNOVA-AI-OFFICE\
+│
+├── app\
+│
+└── database\
+    └── kynova.db
+```
+
+Path database ditentukan secara relatif dari direktori aplikasi.
+
+## 5.4 AI Integration
+
+Sistem menggunakan arsitektur AI Provider Adapter.
+
+Setiap eksekusi dapat mencatat:
+
+- Provider.
+- Model.
+- Input.
+- Output.
+- Response ID.
+- Token atau usage information.
+- Error message.
+- Waktu eksekusi.
+
+Konfigurasi provider dan model harus dapat dikelola melalui pengaturan sistem.
+
+API key harus disimpan dalam konfigurasi rahasia environment, bukan dalam database dalam bentuk teks biasa.
+
+## 5.5 Software Produksi Eksternal
+
+| Software | Fungsi |
+|---|---|
+| CorelDRAW | Produksi vector |
+| Remotion | Motion graphics |
+| FFmpeg | Rendering dan pemrosesan media jika diperlukan |
+| Shutterstock | Target distribusi konten |
+
+Integrasi software eksternal harus menggunakan adapter atau execution bridge agar tidak mencampurkan logika produksi dengan logika orkestrasi.
+
+---
+
+# 6. ARSITEKTUR SISTEM
+
+## 6.1 Arsitektur Umum
+
+```text
+USER
+  │
+  ▼
+FRONTEND
+Next.js + React + TypeScript
+  │
+  ▼
+API LAYER
+Next.js API Routes
+  │
+  ▼
+APPLICATION SERVICES
+  │
+  ├── Authentication Service
+  ├── Agent Management Service
+  ├── Task Management Service
+  ├── Prompt Management Service
+  ├── Workflow Planner
+  ├── Workflow Repository
+  └── Execution Control
+          │
+          ▼
+AI ORCHESTRATOR
+          │
+          ├── Manager Agent
+          ├── Researcher Agent
+          ├── Creative Director
+          ├── Vector Assistant
+          ├── Motion Assistant
+          ├── Metadata Specialist
+          └── Quality Control
+          │
+          ▼
+AI EXECUTION ENGINE
+          │
+          ├── AI Provider Adapter
+          ├── Prompt Runtime
+          ├── Retry Handler
+          ├── Timeout Handler
+          ├── Cancellation Handler
+          └── Recovery Handler
+          │
+          ▼
+DATABASE LAYER
+SQLite + better-sqlite3
+          │
+          ├── Agents
+          ├── Tasks
+          ├── Workflows
+          ├── Executions
+          ├── Outputs
+          ├── Activities
+          ├── Users
+          └── Settings
+```
+
+## 6.2 Prinsip Arsitektur
+
+1. Setiap Agent memiliki identitas dan konfigurasi sendiri.
+2. Manager Agent menjadi pengatur utama.
+3. Task tidak boleh dijalankan tanpa penugasan yang valid.
+4. Workflow harus memiliki urutan tahapan yang jelas.
+5. Tahapan dapat memiliki dependensi.
+6. Execution harus tercatat di database.
+7. Output harus dapat ditelusuri ke Agent dan Execution asalnya.
+8. Kegagalan tidak boleh menyebabkan seluruh data workflow hilang.
+9. Eksekusi harus mendukung retry, timeout, cancellation, dan recovery.
+10. Seluruh perubahan status penting harus dapat diaudit.
+
+---
+
+# 7. DATABASE DESIGN
+
+Database menggunakan SQLite dengan driver better-sqlite3.
+
+Database dirancang menggunakan pendekatan relational database, foreign key, transaction, index, dan migration.
+
+## 7.1 Daftar Tabel Database
+
+Tabel inti yang sudah tercatat dalam implementasi:
+
+| No. | Tabel | Fungsi |
+|---|---|---|
+| 1 | schema_migrations | Mencatat versi database |
+| 2 | agents | Menyimpan data AI Agent |
+| 3 | tasks | Menyimpan pekerjaan |
+| 4 | activities | Menyimpan aktivitas sistem |
+| 5 | settings | Menyimpan konfigurasi sistem |
+| 6 | task_executions | Menyimpan riwayat eksekusi |
+| 7 | execution_attempts | Menyimpan riwayat percobaan eksekusi |
+| 8 | execution_cancellations | Menyimpan permintaan pembatalan |
+| 9 | workflows | Menyimpan workflow |
+| 10 | workflow_stages | Menyimpan tahapan workflow |
+| 11 | workflow_stage_outputs | Menyimpan output tahapan |
+| 12 | users | Menyimpan akun pengguna |
+| 13 | user_sessions | Menyimpan sesi login |
+
+## 7.2 Tabel schema_migrations
+
+Fungsi: mengontrol versi database dan riwayat migrasi.
+
+Kolom:
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| version | INTEGER | Primary key |
+| description | TEXT | Deskripsi migrasi |
+| applied_at | TEXT | Waktu migrasi |
+
+Tujuan:
+
+- Mencegah migrasi berulang.
+- Memastikan struktur database konsisten.
+- Mengetahui versi database yang sedang berjalan.
+
+## 7.3 Tabel agents
+
+Fungsi: menyimpan identitas dan konfigurasi AI Agent.
+
+Kolom:
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | TEXT | Primary key |
+| name | TEXT | Nama Agent |
+| role | TEXT | Peran Agent |
+| description | TEXT | Deskripsi |
+| status | TEXT | Status Agent |
+| config_json | TEXT | Konfigurasi Agent dalam JSON |
+| created_at | TEXT | Tanggal dibuat |
+| updated_at | TEXT | Tanggal diperbarui |
+
+Status Agent:
+
+- ready
+- standby
+- paused
+
+Contoh data:
+
+```json
+{
+  "id": "researcher",
+  "name": "Researcher Agent",
+  "role": "Market Research",
+  "description": "Menganalisis tren dan peluang konten Shutterstock.",
+  "status": "standby",
+  "config_json": {}
+}
+```
+
+config_json digunakan sebagai tempat konfigurasi runtime Agent, termasuk konfigurasi prompt yang diperlukan.
+
+## 7.4 Tabel tasks
+
+Fungsi: menyimpan seluruh pekerjaan yang diberikan kepada AI Agent.
+
+Kolom:
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | TEXT | Primary key |
+| title | TEXT | Judul pekerjaan |
+| description | TEXT | Deskripsi pekerjaan |
+| assigned_agent_id | TEXT | Agent yang ditugaskan |
+| status | TEXT | Status pekerjaan |
+| priority | TEXT | Prioritas |
+| project_name | TEXT | Nama proyek |
+| due_at | TEXT | Tenggat waktu |
+| created_at | TEXT | Tanggal dibuat |
+| updated_at | TEXT | Tanggal diperbarui |
+
+Status:
+
+- pending
+- in_progress
+- completed
+- failed
+- cancelled
+
+Prioritas:
+
+- low
+- medium
+- high
+
+Relasi:
+
+```text
+agents.id
+   │
+   └── tasks.assigned_agent_id
+```
+
+Satu Agent dapat menerima banyak Task.
+
+## 7.5 Tabel activities
+
+Fungsi: mencatat aktivitas seluruh sistem.
+
+Kolom:
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | INTEGER | Primary key |
+| event_type | TEXT | Jenis aktivitas |
+| title | TEXT | Judul aktivitas |
+| description | TEXT | Deskripsi |
+| agent_id | TEXT | Agent terkait |
+| task_id | TEXT | Task terkait |
+| metadata_json | TEXT | Data tambahan JSON |
+| created_at | TEXT | Waktu aktivitas |
+
+Contoh aktivitas:
+
+- Agent activated.
+- Task created.
+- Task assigned.
+- Workflow started.
+- Execution completed.
+- Execution failed.
+- Workflow recovered.
+
+## 7.6 Tabel settings
+
+Fungsi: menyimpan konfigurasi global sistem.
+
+Kolom:
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| key | TEXT | Primary key |
+| value | TEXT | Nilai konfigurasi |
+| updated_at | TEXT | Waktu perubahan |
+
+Contoh pengaturan:
+
+```text
+workspace_name = KYNOVA AI OFFICE
+workspace_mode = local
+production_target = Shutterstock
+
+execution_max_attempts = 3
+execution_timeout_ms = 120000
+execution_retry_base_delay_ms = 5000
+execution_retry_enabled = true
+
+execution_recovery_enabled = true
+execution_recovery_grace_ms = 300000
+```
+
+Konfigurasi harus dibaca melalui Settings Service agar perubahan tidak memerlukan perubahan source code.
+
+## 7.7 Tabel task_executions
+
+Fungsi: mencatat setiap proses eksekusi AI.
+
+Kolom:
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | TEXT | Primary key |
+| task_id | TEXT | Task terkait |
+| agent_id | TEXT | Agent yang menjalankan |
+| status | TEXT | Status eksekusi |
+| provider | TEXT | Provider AI |
+| model | TEXT | Model AI |
+| input_text | TEXT | Input ke AI |
+| output_text | TEXT | Hasil AI |
+| response_id | TEXT | ID respons provider |
+| usage_json | TEXT | Informasi penggunaan |
+| error_message | TEXT | Pesan kesalahan |
+| started_at | TEXT | Waktu mulai |
+| completed_at | TEXT | Waktu selesai |
+| created_at | TEXT | Waktu dibuat |
+
+Status eksekusi:
+
+- running
+- completed
+- simulated
+- failed
+- cancelled
+
+Tabel ini merupakan sumber utama untuk memeriksa riwayat eksekusi AI.
+
+## 7.8 Tabel execution_attempts
+
+Fungsi: mencatat setiap percobaan eksekusi.
+
+Kolom:
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | TEXT | Primary key |
+| execution_id | TEXT | Eksekusi induk |
+| attempt_number | INTEGER | Nomor percobaan |
+| status | TEXT | Status percobaan |
+| provider | TEXT | Provider |
+| model | TEXT | Model |
+| response_id | TEXT | Response ID |
+| usage_json | TEXT | Informasi penggunaan |
+| error_message | TEXT | Pesan error |
+| started_at | TEXT | Waktu mulai |
+| completed_at | TEXT | Waktu selesai |
+| created_at | TEXT | Waktu dibuat |
+
+Aturan:
+
+- Satu Execution dapat memiliki beberapa Attempt.
+- Nomor Attempt harus unik dalam satu Execution.
+- Attempt digunakan untuk audit dan analisis kegagalan.
+- Sistem mendukung maksimal tiga percobaan secara default.
+
+## 7.9 Tabel execution_cancellations
+
+Fungsi: menyimpan permintaan pembatalan eksekusi.
+
+Kolom:
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| execution_id | TEXT | Primary key dan relasi Execution |
+| reason | TEXT | Alasan pembatalan |
+| requested_at | TEXT | Waktu permintaan |
+| acknowledged_at | TEXT | Waktu konfirmasi |
+
+Tabel ini membantu membedakan pembatalan yang diminta pengguna dengan kegagalan biasa.
+
+## 7.10 Tabel workflows
+
+Fungsi: menyimpan rencana dan status keseluruhan workflow.
+
+Kolom:
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | TEXT | Primary key |
+| title | TEXT | Nama workflow |
+| request_json | TEXT | Instruksi awal pengguna |
+| plan_json | TEXT | Rencana kerja |
+| status | TEXT | Status workflow |
+| current_stage | TEXT | Tahapan aktif |
+| error_message | TEXT | Kesalahan workflow |
+| created_at | TEXT | Tanggal dibuat |
+| updated_at | TEXT | Tanggal diperbarui |
+
+Status workflow:
+
+- draft
+- planned
+- running
+- waiting_approval
+- completed
+- failed
+- cancelled
+
+request_json menyimpan instruksi asli.
+
+plan_json menyimpan hasil perencanaan dan struktur workflow.
+
+## 7.11 Tabel workflow_stages
+
+Fungsi: menyimpan setiap tahapan pekerjaan dalam workflow.
+
+Kolom:
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | TEXT | Primary key |
+| workflow_id | TEXT | Workflow induk |
+| agent_id | TEXT | Agent pelaksana |
+| title | TEXT | Nama tahapan |
+| depends_on_json | TEXT | Daftar dependensi |
+| required | INTEGER | Tahapan wajib atau opsional |
+| status | TEXT | Status tahapan |
+| execution_status | TEXT | Status eksekusi |
+| task_id | TEXT | Task terkait |
+| error_message | TEXT | Pesan error |
+| started_at | TEXT | Waktu mulai |
+| completed_at | TEXT | Waktu selesai |
+| created_at | TEXT | Tanggal dibuat |
+| updated_at | TEXT | Tanggal diperbarui |
+
+Status tahapan:
+
+- pending
+- running
+- completed
+- failed
+- skipped
+
+Fungsi utama:
+
+- Mengatur urutan pekerjaan.
+- Mengatur dependensi antar-tahapan.
+- Menentukan Agent pelaksana.
+- Menentukan tahapan wajib.
+- Melacak hasil setiap tahapan.
+
+## 7.12 Tabel workflow_stage_outputs
+
+Fungsi: menyimpan hasil dari setiap tahapan workflow.
+
+Kolom:
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | TEXT | Primary key |
+| workflow_id | TEXT | Workflow induk |
+| stage_id | TEXT | Tahapan terkait |
+| task_id | TEXT | Task terkait |
+| agent_id | TEXT | Agent penghasil |
+| execution_id | TEXT | Execution terkait |
+| provider | TEXT | Provider AI |
+| model | TEXT | Model AI |
+| output_json | TEXT | Hasil tahapan |
+| artifacts_json | TEXT | Daftar artefak |
+| created_at | TEXT | Waktu dibuat |
+
+Output disimpan dalam format JSON agar hasil dari berbagai jenis Agent dapat dikelola secara konsisten.
+
+## 7.13 Tabel users
+
+Fungsi: menyimpan akun pengguna aplikasi.
+
+Kolom:
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | TEXT | Primary key |
+| username | TEXT | Username unik |
+| password_hash | TEXT | Hash password |
+| role | TEXT | Peran pengguna |
+| is_active | INTEGER | Status akun |
+| last_login_at | TEXT | Login terakhir |
+| created_at | TEXT | Tanggal dibuat |
+| updated_at | TEXT | Tanggal diperbarui |
+
+Role:
+
+- admin
+- operator
+
+Password tidak boleh disimpan dalam bentuk teks biasa.
+
+## 7.14 Tabel user_sessions
+
+Fungsi: menyimpan sesi login pengguna.
+
+Kolom:
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | TEXT | Primary key |
+| user_id | TEXT | Pengguna terkait |
+| token_hash | TEXT | Hash token sesi |
+| expires_at | TEXT | Waktu kedaluwarsa |
+| revoked_at | TEXT | Waktu pencabutan |
+| created_at | TEXT | Waktu dibuat |
+| last_seen_at | TEXT | Aktivitas terakhir |
+
+Sesi harus memiliki masa berlaku dan dapat dicabut.
+
+## 7.15 Relasi Database
+
+```text
+users
+  │
+  └── user_sessions
+
+agents
+  │
+  ├── tasks
+  │     │
+  │     └── task_executions
+  │             │
+  │             ├── execution_attempts
+  │             └── execution_cancellations
+  │
+  ├── activities
+  │
+  └── workflow_stages
+          │
+          └── workflows
+                │
+                ├── workflow_stages
+                │       │
+                │       └── workflow_stage_outputs
+                │
+                └── workflow_stage_outputs
+
+settings
+schema_migrations
+```
+
+Relasi tersebut menggambarkan struktur inti. Foreign key digunakan untuk menjaga integritas data.
+
+---
+
+# 8. DATABASE INDEXING DAN PERFORMANCE
+
+Index yang digunakan atau tercatat dalam implementasi mencakup:
+
+- idx_tasks_status
+- idx_tasks_agent
+- idx_activities_created
+- idx_activities_agent
+- idx_executions_task
+- idx_executions_agent
+- idx_executions_status
+- idx_executions_created
+- idx_executions_one_running_per_task
+- idx_attempts_execution
+- idx_attempts_status
+- idx_attempts_created
+- idx_workflows_status
+- idx_workflows_created
+- idx_workflow_stages_workflow
+- idx_workflow_stages_agent
+- idx_workflow_stages_status
+- idx_workflow_outputs_workflow
+- idx_workflow_outputs_stage
+- idx_workflow_outputs_execution
+- idx_users_active
+- idx_user_sessions_user
+- idx_user_sessions_expiry
+- idx_user_sessions_token
+
+Ketentuan:
+
+1. Menggunakan prepared statements.
+2. Menggunakan transaksi untuk perubahan data yang saling bergantung.
+3. Mengaktifkan foreign key.
+4. Menggunakan WAL untuk mendukung aktivitas baca dan tulis.
+5. Menghindari eksekusi database yang tidak diperlukan.
+6. Memastikan setiap migration dapat dijalankan secara konsisten.
+7. Melakukan foreign_key_check setelah migration.
+
+---
+
+# 9. AI AGENT MANAGEMENT MODULE
+
+## 9.1 Fitur
+
+Pengguna dapat:
+
+- Melihat seluruh Agent.
+- Melihat detail Agent.
+- Mengubah konfigurasi Agent.
+- Mengaktifkan Agent.
+- Menonaktifkan sementara Agent.
+- Melihat status Agent.
+- Melihat riwayat pekerjaan Agent.
+- Melihat jumlah Task Agent.
+- Melihat hasil eksekusi Agent.
+
+## 9.2 Status Agent
+
+| Status | Penjelasan |
+|---|---|
+| Ready | Siap menerima pekerjaan |
+| Standby | Tidak sedang bekerja |
+| Paused | Dihentikan sementara |
+
+Agent yang paused tidak boleh menerima penugasan baru.
+
+## 9.3 Konfigurasi Agent
+
+Setiap Agent mempunyai konfigurasi tersendiri melalui config_json.
+
+Konfigurasi yang menjadi kebutuhan runtime:
+
+- System prompt.
+- Role.
+- Objective.
+- Instructions.
+- Model preference.
+- Provider preference.
+- Temperature.
+- Output format.
+- Execution limits.
+- Capability.
+- Tool permissions.
+
+Konfigurasi tersebut perlu divalidasi sebelum Agent dijalankan.
+
+---
+
+# 10. TASK MANAGEMENT MODULE
+
+## 10.1 Pembuatan Task
+
+Task dapat dibuat:
+
+- Secara manual oleh pengguna.
+- Otomatis oleh Manager Agent.
+- Melalui pembentukan Workflow.
+
+Data Task:
+
+- Judul.
+- Deskripsi.
+- Agent.
+- Prioritas.
+- Nama proyek.
+- Deadline.
+- Status.
+
+## 10.2 Assignment
+
+Manager Agent harus menentukan Agent berdasarkan:
+
+- Jenis pekerjaan.
+- Role Agent.
+- Kemampuan Agent.
+- Status Agent.
+- Dependensi.
+- Ketersediaan Agent.
+
+## 10.3 Task Lifecycle
+
+```text
+PENDING
+   │
+   ▼
+IN_PROGRESS
+   │
+   ├── COMPLETED
+   │
+   ├── FAILED
+   │
+   └── CANCELLED
+```
+
+Task harus memiliki hubungan yang jelas dengan Execution.
+
+---
+
+# 11. WORKFLOW MANAGEMENT MODULE
+
+Workflow merupakan inti dari sistem orkestrasi.
+
+## 11.1 Fungsi Workflow
+
+Workflow digunakan untuk menggabungkan beberapa Task menjadi satu proses kerja yang saling berhubungan.
+
+Contoh:
+
+Pekerjaan: Membuat satu paket konten Shutterstock.
+
+Tahapan:
+
+1. Researcher melakukan riset.
+2. Creative Director membuat konsep.
+3. Vector Production Assistant membuat aset.
+4. Metadata Specialist membuat metadata.
+5. Quality Control memeriksa hasil.
+6. Manager Agent mengumpulkan hasil akhir.
+
+## 11.2 Workflow Planning
+
+Manager Agent membuat rencana dalam bentuk:
+
+- Workflow title.
+- Original request.
+- Objectives.
+- Stages.
+- Assigned agents.
+- Dependencies.
+- Required stages.
+- Expected outputs.
+
+## 11.3 Dependency Management
+
+Contoh:
+
+```text
+STAGE 1: RESEARCH
+       │
+       ▼
+STAGE 2: CREATIVE BRIEF
+       │
+       ▼
+STAGE 3: VECTOR PRODUCTION
+       │
+       ├─────────────┐
+       ▼             ▼
+STAGE 4: METADATA    OTHER OUTPUT
+       │
+       ▼
+STAGE 5: QUALITY CONTROL
+       │
+       ▼
+STAGE 6: FINAL REPORT
+```
+
+Tahapan yang memiliki dependensi tidak boleh dijalankan sebelum seluruh dependensi wajib selesai.
+
+## 11.4 Workflow Status
+
+- draft
+- planned
+- running
+- waiting_approval
+- completed
+- failed
+- cancelled
+
+## 11.5 Workflow Finalization
+
+Workflow dinyatakan completed jika seluruh required stages selesai.
+
+Jika salah satu required stage gagal, workflow dapat dinyatakan failed.
+
+Tahapan opsional tidak harus menghalangi penyelesaian workflow.
+
+## 11.6 Workflow Recovery
+
+Sistem harus mendukung pemulihan workflow yang gagal.
+
+Aturan:
+
+1. Workflow harus berstatus failed.
+2. Stage yang akan dipulihkan harus failed.
+3. Task terkait harus failed.
+4. Seluruh dependensi harus completed.
+5. Output sebelumnya tidak boleh menyebabkan duplikasi.
+6. Status Task dan Stage dikembalikan ke pending.
+7. Workflow kembali ke running.
+8. Proses dilanjutkan dari tahapan yang dipulihkan.
+
+Recovery dilakukan melalui transaksi database.
+
+---
+
+# 12. AI EXECUTION ENGINE
+
+## 12.1 Fungsi
+
+Execution Engine bertanggung jawab menjalankan instruksi AI Agent.
+
+Proses:
+
+1. Menerima Task.
+2. Memeriksa Agent.
+3. Memuat konfigurasi Agent.
+4. Memuat prompt.
+5. Menyiapkan input.
+6. Memilih AI Provider.
+7. Mengirim permintaan ke AI.
+8. Menerima respons.
+9. Menyimpan output.
+10. Memperbarui status Execution.
+11. Memperbarui status Task.
+12. Mengirim hasil ke Workflow Orchestrator.
+
+## 12.2 Execution Reliability
+
+Konfigurasi awal yang sudah tercatat:
+
+| Pengaturan | Nilai |
+|---|---:|
+| Maximum Attempts | 3 |
+| Timeout | 120.000 ms |
+| Retry Base Delay | 5.000 ms |
+| Retry Enabled | true |
+| Recovery Enabled | true |
+| Recovery Grace Period | 300.000 ms |
+
+## 12.3 Retry Handler
+
+Jika eksekusi mengalami kegagalan sementara:
+
+- Sistem memeriksa jenis error.
+- Sistem memeriksa jumlah percobaan.
+- Sistem menentukan apakah retry diizinkan.
+- Sistem mencatat setiap percobaan.
+- Sistem menghentikan retry jika batas maksimum tercapai.
+
+Error permanen tidak boleh diulang secara membabi buta.
+
+## 12.4 Timeout Handler
+
+Execution harus dihentikan atau ditandai gagal jika melebihi batas waktu.
+
+## 12.5 Cancellation Handler
+
+Pengguna harus dapat menghentikan Execution yang sedang berjalan.
+
+Sistem harus mencatat:
+
+- Execution ID.
+- Alasan pembatalan.
+- Waktu permintaan.
+- Waktu konfirmasi.
+
+## 12.6 Execution Recovery
+
+Sistem perlu memeriksa Execution yang tertinggal dalam status running akibat aplikasi berhenti atau komputer restart.
+
+Recovery harus mempertimbangkan grace period agar proses yang masih berjalan tidak salah ditandai gagal.
+
+## 12.7 Simulated Execution
+
+Status simulated digunakan untuk membedakan hasil simulasi dari eksekusi AI sungguhan.
+
+Simulated tidak boleh ditampilkan sebagai bukti bahwa pekerjaan produksi nyata telah selesai.
+
+---
+
+# 13. PROMPT MANAGEMENT
+
+Setiap AI Agent memerlukan instruksi yang sesuai dengan perannya.
+
+Sistem harus menyediakan:
+
+- System prompt.
+- Agent instructions.
+- Task-specific prompt.
+- Context input.
+- Output requirements.
+- Output schema.
+- Prompt validation.
+- Prompt versioning sebagai pengembangan lanjutan.
+
+Prompt runtime menggunakan konfigurasi Agent yang disimpan pada agents.config_json.
+
+Prompt tidak boleh dicampur dengan kode utama aplikasi.
+
+---
+
+# 14. AI PROVIDER INTEGRATION
+
+## 14.1 Provider Adapter
+
+Sistem menggunakan lapisan adapter agar pergantian provider tidak memerlukan perubahan seluruh modul.
+
+Tanggung jawab adapter:
+
+- Mengirim prompt.
+- Memilih model.
+- Memproses respons.
+- Menangani error.
+- Mengembalikan usage.
+- Mengembalikan response ID.
+
+## 14.2 Data Provider
+
+Informasi yang perlu dikelola:
+
+- Provider name.
+- API endpoint.
+- Model name.
+- API key reference.
+- Default model.
+- Status koneksi.
+- Rate limit.
+- Timeout.
+- Provider priority.
+
+Konfigurasi provider yang lebih lengkap dapat dikembangkan sebagai modul tersendiri.
+
+API key tidak disimpan sebagai plain text di database.
+
+## 14.3 Model Routing
+
+Manager Agent atau Execution Engine dapat menentukan model sesuai pekerjaan.
+
+Contoh kebutuhan:
+
+- Research: model yang kuat dalam analisis.
+- Creative: model yang kuat dalam pengembangan ide.
+- Metadata: model yang efisien dalam pemrosesan teks.
+- Quality Control: model yang kuat dalam evaluasi.
+
+Pemilihan model harus mempertimbangkan biaya, kemampuan, dan ketersediaan provider.
+
+---
+
+# 15. WORKFLOW OUTPUT MANAGEMENT
+
+Setiap tahapan harus menghasilkan output yang dapat digunakan oleh tahapan berikutnya.
+
+Output disimpan dalam workflow_stage_outputs.
+
+Format output utama:
+
+- Text.
+- JSON.
+- Structured report.
+- Metadata.
+- Artifact reference.
+- Production instruction.
+
+Contoh:
+
+```json
+{
+  "type": "creative_brief",
+  "title": "Minimalist Abstract Collection",
+  "objective": "Create stock-ready vector assets",
+  "style": "Modern Minimalist",
+  "deliverables": [
+    "Vector artwork",
+    "Title",
+    "Description",
+    "Keywords"
+  ]
+}
+```
+
+File fisik hasil produksi harus disimpan di lokasi penyimpanan yang ditentukan.
+
+Database menyimpan metadata dan referensi file, bukan menjadi tempat penyimpanan utama file media berukuran besar.
+
+---
+
+# 16. USER INTERFACE DAN DASHBOARD
+
+## 16.1 Dashboard
+
+Dashboard menjadi halaman utama KYNOVA AI OFFICE.
+
+Informasi yang ditampilkan:
+
+- Total Agent.
+- Agent Ready.
+- Agent Standby.
+- Agent Paused.
+- Total Task.
+- Task Pending.
+- Task In Progress.
+- Task Completed.
+- Task Failed.
+- Workflow Running.
+- Workflow Completed.
+- Execution Failed.
+- Recent Activities.
+
+## 16.2 Agent Page
+
+Menampilkan:
+
+- Daftar tujuh Agent.
+- Nama.
+- Role.
+- Status.
+- Deskripsi.
+- Jumlah pekerjaan.
+- Riwayat aktivitas.
+- Tombol konfigurasi.
+
+## 16.3 Task Page
+
+Menampilkan:
+
+- Task ID.
+- Judul.
+- Agent.
+- Prioritas.
+- Status.
+- Deadline.
+- Waktu pembuatan.
+
+## 16.4 Workflow Page
+
+Menampilkan:
+
+- Workflow title.
+- Workflow ID.
+- Status.
+- Daftar tahapan.
+- Agent pelaksana.
+- Dependensi.
+- Progress.
+- Waktu mulai.
+- Waktu selesai.
+- Error message.
+- Hasil setiap stage.
+
+## 16.5 Execution Page
+
+Menampilkan:
+
+- Execution ID.
+- Task.
+- Agent.
+- Provider.
+- Model.
+- Status.
+- Attempt number.
+- Input.
+- Output.
+- Error.
+- Duration.
+- Usage.
+
+## 16.6 Activity Page
+
+Menampilkan seluruh aktivitas sistem berdasarkan waktu.
+
+Filter:
+
+- Agent.
+- Task.
+- Workflow.
+- Event type.
+- Tanggal.
+- Status.
+
+## 16.7 Settings Page
+
+Pengaturan:
+
+- Workspace.
+- AI Provider.
+- Model.
+- Execution.
+- Retry.
+- Timeout.
+- Recovery.
+- User Management.
+
+---
+
+# 17. AUTHENTICATION DAN SECURITY
+
+## 17.1 Login
+
+Sistem memiliki autentikasi username dan password.
+
+## 17.2 Role
+
+Admin:
+- Mengakses seluruh modul.
+- Mengatur Agent.
+- Mengatur Provider.
+- Mengatur konfigurasi sistem.
+- Mengelola pengguna.
+- Mengelola Task dan Workflow.
+
+Operator:
+- Membuat Task.
+- Menjalankan Workflow sesuai izin.
+- Memantau Agent.
+- Melihat hasil.
+- Mengelola pekerjaan operasional sesuai izin.
+
+## 17.3 Security Requirements
+
+- Password harus menggunakan password hashing yang aman.
+- Session token disimpan dalam bentuk hash.
+- Session memiliki masa kedaluwarsa.
+- Session dapat dicabut.
+- API harus memeriksa autentikasi dan otorisasi.
+- Input pengguna harus divalidasi.
+- Query database harus menggunakan prepared statements.
+- API key harus menggunakan environment secret.
+- Data error tidak boleh membocorkan rahasia.
+- Aktivitas penting harus tercatat.
+- Penggunaan Agent dan tool harus memiliki batas izin.
+
+---
+
+# 18. API REQUIREMENTS
+
+API menggunakan Next.js API Routes.
+
+Kelompok endpoint yang diperlukan:
+
+## Authentication
+
+```text
+POST /api/auth/login
+POST /api/auth/logout
+GET  /api/auth/session
+```
+
+## Dashboard
+
+```text
+GET /api/dashboard
+GET /api/dashboard/statistics
+```
+
+## Agents
+
+```text
+GET    /api/agents
+GET    /api/agents/:id
+PATCH  /api/agents/:id
+POST   /api/agents/:id/activate
+POST   /api/agents/:id/pause
+```
+
+## Tasks
+
+```text
+GET    /api/tasks
+POST   /api/tasks
+GET    /api/tasks/:id
+PATCH  /api/tasks/:id
+POST   /api/tasks/:id/execute
+POST   /api/tasks/:id/cancel
+```
+
+## Workflows
+
+```text
+GET    /api/workflows
+POST   /api/workflows
+GET    /api/workflows/:id
+POST   /api/workflows/:id/plan
+POST   /api/workflows/:id/start
+POST   /api/workflows/:id/cancel
+POST   /api/workflows/:id/recover
+```
+
+## Executions
+
+```text
+GET    /api/executions
+GET    /api/executions/:id
+POST   /api/executions/:id/retry
+POST   /api/executions/:id/cancel
+```
+
+## Activities
+
+```text
+GET /api/activities
+```
+
+## Settings
+
+```text
+GET   /api/settings
+PATCH /api/settings
+```
+
+Daftar endpoint di atas merupakan kontrak kebutuhan API. Implementasi harus mengikuti service dan repository yang telah ada, bukan membuat jalur logika kedua yang bertentangan.
+
+---
+
+# 19. FILE STRUCTURE
+
+Struktur aplikasi yang direkomendasikan untuk mempertahankan pemisahan tanggung jawab:
+
+```text
+KYNOVA-AI-OFFICE/
+│
+├── app/
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── dashboard/
+│   │   │   ├── agents/
+│   │   │   ├── tasks/
+│   │   │   ├── workflows/
+│   │   │   ├── executions/
+│   │   │   ├── activities/
+│   │   │   ├── settings/
+│   │   │   └── api/
+│   │   │
+│   │   ├── components/
+│   │   │   ├── layout/
+│   │   │   ├── dashboard/
+│   │   │   ├── agents/
+│   │   │   ├── tasks/
+│   │   │   ├── workflows/
+│   │   │   └── ui/
+│   │   │
+│   │   └── lib/
+│   │       ├── database/
+│   │       ├── ai/
+│   │       │   ├── adapters/
+│   │       │   ├── orchestrator/
+│   │       │   ├── repositories/
+│   │       │   ├── services/
+│   │       │   └── contracts/
+│   │       ├── auth/
+│   │       ├── settings/
+│   │       └── utils/
+│   │
+│   ├── public/
+│   └── package.json
+│
+├── database/
+│   └── kynova.db
+│
+├── storage/
+│   ├── outputs/
+│   ├── vectors/
+│   ├── motion/
+│   ├── metadata/
+│   └── reports/
+│
+├── logs/
+│
+├── docs/
+│
+└── BUILD-LOG.md
+```
+
+Struktur ini merupakan struktur organisasi target. Direktori yang sudah ada harus dipertahankan dan tidak dipindahkan tanpa pemeriksaan source code serta konfigurasi path.
+
+---
+
+# 20. OPERASIONAL WORKFLOW
+
+## 20.1 Contoh Pekerjaan
+
+Pengguna memberikan instruksi:
+
+"Research dan buatkan 10 konsep desain vector bertema modern business untuk Shutterstock."
+
+Proses:
+
+**Tahap 1: Manager Agent**
+
+- Menerima instruksi.
+- Menganalisis kebutuhan.
+- Membuat workflow.
+- Membuat enam tahapan kerja.
+
+**Tahap 2: Researcher Agent**
+
+- Melakukan riset tema.
+- Mengidentifikasi peluang.
+- Menghasilkan laporan.
+
+**Tahap 3: Creative Director**
+
+- Mengembangkan sepuluh konsep.
+- Membuat creative brief.
+- Menentukan arah visual.
+
+**Tahap 4: Vector Production Assistant**
+
+- Menyiapkan instruksi produksi.
+- Menghasilkan atau mengarahkan produksi aset vector melalui tool produksi.
+
+**Tahap 5: Metadata Specialist**
+
+- Menyusun judul.
+- Membuat deskripsi.
+- Menyusun keyword.
+- Menentukan kategori.
+
+**Tahap 6: Quality Control Analyst**
+
+- Memeriksa konsep.
+- Memeriksa hasil produksi.
+- Memeriksa metadata.
+- Memberikan laporan QC.
+
+**Tahap 7: Manager Agent**
+
+- Mengumpulkan hasil.
+- Memeriksa seluruh tahapan.
+- Menyelesaikan workflow.
+- Menampilkan laporan kepada pengguna.
+
+---
+
+# 21. ERROR HANDLING
+
+Sistem wajib menangani:
+
+- AI Provider tidak tersedia.
+- API timeout.
+- Rate limit.
+- Respons AI tidak valid.
+- Agent paused.
+- Task gagal.
+- Workflow gagal.
+- Database error.
+- Duplicate execution.
+- Execution tertinggal.
+- Dependency belum selesai.
+- Output tidak ditemukan.
+- Pembatalan pekerjaan.
+
+Setiap error harus memiliki:
+
+- Error code.
+- Error message.
+- Timestamp.
+- Agent ID.
+- Task ID.
+- Workflow ID jika tersedia.
+- Execution ID jika tersedia.
+
+---
+
+# 22. NON-FUNCTIONAL REQUIREMENTS
+
+## Performance
+
+- Dashboard harus memuat data secara efisien.
+- Query harus menggunakan index yang sesuai.
+- Eksekusi AI tidak boleh membuat request dashboard terblokir.
+- Database harus menggunakan transaction untuk operasi penting.
+- Sistem harus membatasi jumlah eksekusi paralel sesuai kapasitas komputer dan provider.
+
+## Reliability
+
+- Execution harus memiliki riwayat.
+- Retry harus terkendali.
+- Workflow dapat dipulihkan.
+- Database harus memiliki integritas relasi.
+- Restart aplikasi tidak boleh menghapus riwayat pekerjaan.
+
+## Maintainability
+
+- Kode dipisahkan berdasarkan modul.
+- Database menggunakan migration.
+- AI Provider menggunakan adapter.
+- Prompt tidak ditanam langsung pada seluruh source code.
+- Service dan repository dipisahkan.
+- Perubahan satu Agent tidak boleh merusak Agent lainnya.
+
+## Scalability
+
+- Memungkinkan penambahan Agent baru.
+- Memungkinkan penambahan Provider AI.
+- Memungkinkan penambahan jenis workflow.
+- Memungkinkan penambahan production tool.
+- Memungkinkan pemindahan database ke server lain pada tahap pengembangan berikutnya.
+
+---
+
+# 23. BACKUP DAN DATA MANAGEMENT
+
+Kebutuhan operasional:
+
+- Backup file SQLite.
+- Backup dilakukan ketika database dalam kondisi konsisten.
+- Menggunakan mekanisme SQLite backup atau checkpoint yang sesuai.
+- Menyimpan konfigurasi penting.
+- Memisahkan database dari file hasil produksi.
+- Memiliki prosedur restore.
+- Memeriksa integritas database setelah restore.
+
+File media tidak boleh dihapus hanya karena data workflow dihapus.
+
+Penghapusan output harus mengikuti kebijakan retensi dan konfirmasi pengguna.
+
+---
+
+# 24. ACCEPTANCE CRITERIA
+
+Sistem dapat dinyatakan memenuhi kebutuhan versi awal apabila:
+
+1. Pengguna dapat login.
+2. Dashboard menampilkan statistik.
+3. Tujuh Agent tampil di halaman Agent.
+4. Pengguna dapat mengubah status Agent.
+5. Pengguna dapat membuat Task.
+6. Task dapat ditugaskan kepada Agent.
+7. Execution dapat dijalankan.
+8. Input dan output Execution tersimpan.
+9. Attempt tercatat.
+10. Retry berjalan sesuai batas konfigurasi.
+11. Execution dapat dibatalkan.
+12. Workflow dapat dibuat.
+13. Workflow memiliki beberapa Stage.
+14. Stage dapat memiliki dependensi.
+15. Workflow hanya melanjutkan Stage ketika dependensi terpenuhi.
+16. Output setiap Stage tersimpan.
+17. Workflow dapat diselesaikan secara otomatis.
+18. Workflow gagal dapat dipulihkan sesuai aturan.
+19. Activity tercatat.
+20. Session pengguna dapat dikelola.
+21. Database migration berjalan.
+22. Foreign key check berhasil.
+23. Sistem dapat restart tanpa kehilangan data.
+24. Hasil eksekusi simulasi dibedakan dari eksekusi AI nyata.
+
+---
+
+# 25. ROADMAP PENGEMBANGAN
+
+## PHASE 1: CORE FOUNDATION
+
+- Next.js application.
+- Database SQLite.
+- Database migration.
+- Agent Management.
+- Task Management.
+- Dashboard.
+- Activity Log.
+
+## PHASE 2: AI EXECUTION ENGINE
+
+- AI Provider Adapter.
+- Prompt Runtime.
+- Execution Service.
+- Execution History.
+- Retry Handler.
+- Timeout Handler.
+- Cancellation Handler.
+- Execution Recovery.
+
+## PHASE 3: WORKFLOW ORCHESTRATION
+
+- Workflow Planner.
+- Workflow Repository.
+- Stage Management.
+- Dependency Management.
+- Workflow Output.
+- Workflow Finalization.
+- Workflow Recovery.
+
+## PHASE 4: SECURITY AND ADMINISTRATION
+
+- Authentication.
+- User Sessions.
+- Role Management.
+- Provider Configuration.
+- System Settings.
+- Audit Trail.
+
+## PHASE 5: PRODUCTION INTEGRATION
+
+- CorelDRAW integration.
+- Remotion integration.
+- Media processing.
+- Production file management.
+- Output management.
+- Quality Control automation.
+
+## PHASE 6: ADVANCED AI OFFICE
+
+- Agent capability registry.
+- Advanced model routing.
+- Shared context management.
+- Agent-to-Agent collaboration.
+- Human approval management.
+- Advanced analytics.
+- Production scheduling.
+- Additional specialized Agents.
+
+---
+
+# 26. STATUS IMPLEMENTASI YANG TERDOKUMENTASI
+
+Berdasarkan catatan pengembangan terakhir yang tersedia:
+
+| Komponen | Status |
+|---|---|
+| Next.js application | Sudah dibangun |
+| TypeScript | Sudah digunakan |
+| SQLite database | Sudah diimplementasikan |
+| better-sqlite3 | Sudah digunakan |
+| Database migration | Sudah diimplementasikan |
+| Seven initial Agents | Sudah didaftarkan |
+| Agent status management | Sudah memiliki struktur |
+| Task Management | Sudah dibangun |
+| Execution database | Sudah dibangun |
+| Execution attempts | Sudah dibangun |
+| Execution cancellation | Sudah dibangun |
+| Execution recovery | Sudah dibangun |
+| Workflow persistence | Sudah dibangun |
+| Workflow stages | Sudah dibangun |
+| Workflow outputs | Sudah dibangun |
+| Workflow dependencies | Sudah dibangun |
+| Workflow finalization | Sudah dibangun |
+| Workflow recovery | Sudah dibangun |
+| Authentication schema | Sudah dibangun |
+| User sessions schema | Sudah dibangun |
+| AI provider execution | Memiliki arsitektur adapter, perlu verifikasi integrasi live |
+| Produksi vector otomatis | Integrasi produksi lanjutan |
+| Produksi motion otomatis | Integrasi produksi lanjutan |
+| Approval management | Perlu pengembangan lanjutan |
+| Advanced analytics | Pengembangan lanjutan |
+
+Catatan: Status "sudah dibangun" berarti struktur atau logika terkait tercatat dalam source code. Hal tersebut tidak otomatis berarti seluruh pengujian end-to-end dan UI sudah selesai.
+
+---
+
+# 27. KESIMPULAN
+
+KYNOVA AI OFFICE adalah sistem Multi-Agent AI yang berfungsi sebagai pusat manajemen, pembagian pekerjaan, orkestrasi, eksekusi, dan pengawasan AI Agent.
+
+Arsitektur dasarnya menggunakan:
+
+- Next.js 16.4.6.
+- TypeScript.
+- React.
+- Tailwind CSS.
+- Node.js.
+- SQLite.
+- better-sqlite3.
+- Next.js API Routes.
+- Custom AI Orchestrator.
+- AI Provider Adapter.
+- CorelDRAW untuk produksi vector.
+- Remotion untuk motion graphics.
+
+Database menggunakan 13 tabel inti yang mencakup:
+
+- Agents.
+- Tasks.
+- Activities.
+- Settings.
+- Executions.
+- Execution Attempts.
+- Execution Cancellations.
+- Workflows.
+- Workflow Stages.
+- Workflow Outputs.
+- Users.
+- User Sessions.
+- Schema Migrations.
+
+Sistem memiliki tujuh AI Agent utama yang bekerja di bawah koordinasi Manager Agent.
+
+Fokus pengembangan adalah membangun sistem yang tidak hanya mampu menghasilkan jawaban AI, tetapi juga dapat mengelola pekerjaan dari awal sampai selesai, menyimpan riwayatnya, memantau prosesnya, menangani kegagalan, dan menghasilkan output yang dapat dipakai dalam produksi digital.
+
+**KYNOVA AI OFFICE bukan sekadar chatbot dengan beberapa persona. KYNOVA AI OFFICE adalah platform operasional Multi-Agent AI dengan sistem manajemen pekerjaan dan workflow yang terstruktur.**

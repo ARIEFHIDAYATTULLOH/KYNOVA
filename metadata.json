@@ -1,0 +1,8 @@
+{
+  "name": "KYNOVA AI OFFICE",
+  "description": "Platform manajemen dan orkestrasi Multi-Agent AI untuk operasional produksi konten digital Shutterstock dengan SQLite, Execution Engine, dan Workflow Manager.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
